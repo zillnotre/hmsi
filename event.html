@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Info - HMSI UNIPEM</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.event-tab-bar {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0;
+}
+.event-tab {
+  padding: 0.7rem 1.5rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-family: var(--ff-body);
+  color: var(--text-secondary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.2s;
+}
+.event-tab::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 0; right: 0;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px 2px 0 0;
+  transform: scaleX(0);
+  transition: transform 0.2s;
+}
+.event-tab.active { color: var(--text-primary); }
+.event-tab.active::after { transform: scaleX(1); }
+.event-tab:hover { color: var(--text-primary); }
+
+.event-panel { display: none; }
+.event-panel.active { display: block; }
+
+.big-event-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  transition: all 0.3s;
+  margin-bottom: 1.5rem;
+}
+.big-event-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(91,140,255,0.12);
+}
+.big-event-thumb {
+  background: linear-gradient(135deg, rgba(91,140,255,0.25), rgba(167,139,250,0.2));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 2rem;
+}
+.big-event-thumb .emoji { font-size: 3.5rem; }
+.big-event-thumb .date-block { text-align: center; }
+.big-event-thumb .date-day {
+  font-family: var(--ff-head);
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+}
+.big-event-thumb .date-mon {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.big-event-body { padding: 1.8rem; }
+.big-event-body .event-tag { margin-bottom: 0.8rem; display: inline-block; }
+.big-event-body h3 {
+  font-family: var(--ff-head);
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 0.6rem;
+}
+.big-event-body .event-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 1.2rem;
+}
+.event-meta-row {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.2rem;
+}
+.event-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+.event-meta-item .icon { font-size: 1rem; }
+.event-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: center; }
+
+.past-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+.past-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  transition: all 0.3s;
+}
+.past-card:hover { border-color: var(--border-accent); background: var(--bg-card-hover); }
+.past-card .emoji { font-size: 2rem; margin-bottom: 0.8rem; }
+.past-card h4 { font-family: var(--ff-head); font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem; }
+.past-card p { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6; }
+.past-card .past-meta {
+  margin-top: 0.8rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: flex;
+  gap: 1rem;
+}
+
+.countdown-banner {
+  background: linear-gradient(135deg, rgba(91,140,255,0.15), rgba(167,139,250,0.1));
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  text-align: center;
+  margin-bottom: 3rem;
+}
+.countdown-banner h3 {
+  font-family: var(--ff-head);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.countdown-banner .big-label {
+  font-family: var(--ff-head);
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+}
+.countdown-boxes {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+.countdown-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.5rem;
+  min-width: 80px;
+}
+.countdown-box .num {
+  font-family: var(--ff-head);
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+  display: block;
+}
+.countdown-box .lbl {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  display: block;
+  margin-top: 0.3rem;
+}
+
+@media (max-width: 768px) {
+  .big-event-card { grid-template-columns: 1fr; }
+  .big-event-thumb { padding: 1.5rem; flex-direction: row; justify-content: flex-start; gap: 1.5rem; }
+  .past-grid { grid-template-columns: 1fr 1fr; }
+  .countdown-boxes { gap: 0.6rem; }
+  .countdown-box { min-width: 60px; padding: 0.8rem 0.8rem; }
+  .countdown-box .num { font-size: 1.8rem; }
+}
+@media (max-width: 480px) {
+  .past-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <div class="brand-icon">⬡</div>
+      <span class="brand-text"><strong>HMSI</strong> UNIPEM</span>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="nav-link">Beranda</a>
+      <a href="tentang.html" class="nav-link">Tentang HMSI</a>
+      <a href="gallery.html" class="nav-link">Gallery</a>
+      <a href="event.html" class="nav-link active">Event Info</a>
+      <div class="nav-dropdown">
+        <a href="#" class="nav-link dropdown-toggle">Divisi Kami <span>▾</span></a>
+        <div class="dropdown-menu">
+          <a href="divisi.html#lisdm">LisDM</a>
+          <a href="divisi.html#kominfo">Kominfo</a>
+          <a href="divisi.html#kesekretariatan">Kesekretariatan</a>
+          <a href="divisi.html#humas">Humas</a>
+          <a href="divisi.html#sekbend">Sekbend</a>
+        </div>
+      </div>
+      <a href="proker.html" class="nav-link">Program Kerja</a>
+      <a href="kabinet.html" class="nav-link">Profil Kabinet</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></button>
+  </nav>
+
+  <div class="page-header">
+    <div class="page-header-content">
+      <div class="breadcrumb"><a href="index.html">Beranda</a> <span>/</span> Event Info</div>
+      <div class="section-tag">Kalender Kegiatan</div>
+      <h1>Event <span class="accent">Info</span></h1>
+      <p>Informasi lengkap tentang seluruh kegiatan dan event yang diselenggarakan HMSI UNIPEM.</p>
+    </div>
+  </div>
+
+  <section class="section" style="background: var(--bg-dark);">
+    <div class="container">
+
+      <!-- COUNTDOWN -->
+      <div class="countdown-banner fade-up">
+        <h3>Event Terdekat</h3>
+        <div class="big-label">🎤 Workshop UI/UX Design 2025</div>
+        <div class="countdown-boxes">
+          <div class="countdown-box"><span class="num" id="days">00</span><span class="lbl">Hari</span></div>
+          <div class="countdown-box"><span class="num" id="hours">00</span><span class="lbl">Jam</span></div>
+          <div class="countdown-box"><span class="num" id="mins">00</span><span class="lbl">Menit</span></div>
+          <div class="countdown-box"><span class="num" id="secs">00</span><span class="lbl">Detik</span></div>
+        </div>
+      </div>
+
+      <!-- TABS -->
+      <div class="event-tab-bar fade-up">
+        <button class="event-tab active" onclick="switchTab('upcoming', this)">📅 Upcoming</button>
+        <button class="event-tab" onclick="switchTab('past', this)">📁 Kegiatan Lalu</button>
+      </div>
+
+      <!-- UPCOMING -->
+      <div class="event-panel active fade-up" id="tab-upcoming">
+
+        <div class="big-event-card">
+          <div class="big-event-thumb">
+            <div class="emoji">🎨</div>
+            <div class="date-block">
+              <div class="date-day">24</div>
+              <div class="date-mon">Mei 2026</div>
+            </div>
+          </div>
+          <div class="big-event-body">
+            <span class="event-tag">Workshop</span>
+            <h3>SolveLab - Think, Solve, Build</h3>
+            <p class="event-desc">Pelajari dasar-dasar desain antarmuka yang menarik bersama mentor profesional dari industri. Kegiatan ini mencakup sesi teori dan praktik langsung menggunakan Visual Paradigm.</p>
+            <div class="event-meta-row">
+              <div class="event-meta-item"><span class="icon">📅</span> 24 Mei 2026</div>
+              <div class="event-meta-item"><span class="icon">⏰</span> 09.00 – 16.00 WIB</div>
+              <div class="event-meta-item"><span class="icon">📍</span> Fakultas Bisnis 305, UNIPEM</div>
+              <div class="event-meta-item"><span class="icon">👥</span> Maks. 45 Peserta</div>
+            </div>
+            <div class="event-actions">
+              <a href="contact.html" class="btn-primary">Daftar Sekarang</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- <div class="big-event-card">
+          <div class="big-event-thumb">
+            <div class="emoji">🎤</div>
+            <div class="date-block">
+              <div class="date-day">22</div>
+              <div class="date-mon">Juni 2025</div>
+            </div>
+          </div>
+          <div class="big-event-body">
+            <span class="event-tag">Seminar</span>
+            <h3>Seminar Nasional Teknologi Informasi</h3>
+            <p class="event-desc">Diskusi mendalam membahas tren dan masa depan teknologi informasi bersama para pakar dan praktisi di bidangnya. Terbuka untuk umum.</p>
+            <div class="event-meta-row">
+              <div class="event-meta-item"><span class="icon">📅</span> 22 Juni 2025</div>
+              <div class="event-meta-item"><span class="icon">⏰</span> 09.00 – 17.00 WIB</div>
+              <div class="event-meta-item"><span class="icon">📍</span> Auditorium UNIPEM</div>
+              <div class="event-meta-item"><span class="icon">👥</span> Maks. 200 Peserta</div>
+            </div>
+            <div class="event-actions">
+              <a href="contact.html" class="btn-primary">Daftar Sekarang</a>
+              <span style="font-size:0.82rem;color:var(--text-muted);">HTM: Rp 50.000</span>
+            </div>
+          </div>
+        </div> -->
+
+        <!-- <div class="big-event-card">
+          <div class="big-event-thumb">
+            <div class="emoji">⚡</div>
+            <div class="date-block">
+              <div class="date-day">05</div>
+              <div class="date-mon">Juli 2025</div>
+            </div>
+          </div>
+          <div class="big-event-body">
+            <span class="event-tag">Kompetisi</span>
+            <h3>Hackathon HMSI 2025</h3>
+            <p class="event-desc">Kompetisi pemrograman intensif 24 jam untuk mahasiswa. Bangun solusi inovatif berbasis teknologi dan menangkan hadiah total senilai jutaan rupiah!</p>
+            <div class="event-meta-row">
+              <div class="event-meta-item"><span class="icon">📅</span> 5–6 Juli 2025</div>
+              <div class="event-meta-item"><span class="icon">⏰</span> 08.00 WIB (24 Jam)</div>
+              <div class="event-meta-item"><span class="icon">📍</span> Lab Komputer UNIPEM</div>
+              <div class="event-meta-item"><span class="icon">👥</span> Tim 3–4 Orang</div>
+            </div>
+            <div class="event-actions">
+              <a href="contact.html" class="btn-primary">Daftar Tim</a>
+              <span style="font-size:0.82rem;color:var(--accent);font-weight:600;">🏆 Total Hadiah Rp 5.000.000</span>
+            </div>
+          </div>
+        </div> -->
+
+      </div>
+
+      <!-- PAST -->
+      <!-- <div class="event-panel fade-up" id="tab-past">
+        <div class="past-grid">
+          <div class="past-card">
+            <div class="emoji">🏆</div>
+            <h4>Hackathon HMSI 2024</h4>
+            <p>Kompetisi pemrograman yang diikuti 15 tim dengan total peserta 60 orang dari berbagai jurusan.</p>
+            <div class="past-meta"><span>📅 Maret 2024</span><span>✅ Selesai</span></div>
+          </div>
+          <div class="past-card">
+            <div class="emoji">📊</div>
+            <h4>Workshop Data Science</h4>
+            <p>Pelatihan analisis data dan machine learning dasar bersama narasumber dari industri teknologi.</p>
+            <div class="past-meta"><span>📅 Feb 2024</span><span>✅ Selesai</span></div>
+          </div>
+          <div class="past-card">
+            <div class="emoji">🌐</div>
+            <h4>Seminar Cybersecurity</h4>
+            <p>Edukasi keamanan digital yang dihadiri lebih dari 150 mahasiswa lintas program studi.</p>
+            <div class="past-meta"><span>📅 Jan 2024</span><span>✅ Selesai</span></div>
+          </div>
+          <div class="past-card">
+            <div class="emoji">🤝</div>
+            <h4>Malam Keakraban 2024</h4>
+            <p>Kegiatan MAKRAB untuk mempererat hubungan seluruh anggota dan pengurus HMSI baru.</p>
+            <div class="past-meta"><span>📅 Des 2023</span><span>✅ Selesai</span></div>
+          </div>
+          <div class="past-card">
+            <div class="emoji">🎓</div>
+            <h4>Pelantikan Pengurus 2024</h4>
+            <p>Prosesi pelantikan resmi pengurus HMSI periode 2024–2025 dihadiri Dekan dan Kaprodi.</p>
+            <div class="past-meta"><span>📅 Nov 2023</span><span>✅ Selesai</span></div>
+          </div>
+          <div class="past-card">
+            <div class="emoji">📱</div>
+            <h4>Workshop Mobile Dev</h4>
+            <p>Belajar membangun aplikasi Android menggunakan Flutter bersama developer berpengalaman.</p>
+            <div class="past-meta"><span>📅 Okt 2023</span><span>✅ Selesai</span></div>
+          </div>
+        </div>
+      </div> -->
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="brand-icon">⬡</div><span><strong>HMSI</strong> UNIPEM</span><p>Himpunan Mahasiswa Sistem Informasi Universitas Pembangunan</p></div>
+        <div class="footer-links"><h4>Navigasi</h4><a href="index.html">Beranda</a><a href="tentang.html">Tentang HMSI</a><a href="gallery.html">Gallery</a><a href="event.html">Event Info</a></div>
+        <div class="footer-links"><h4>Divisi</h4><a href="divisi.html#lisdm">LisDM</a><a href="divisi.html#kominfo">Kominfo</a><a href="divisi.html#humas">Humas</a><a href="divisi.html#sekbend">Sekbend</a></div>
+        <div class="footer-links"><h4>Lainnya</h4><a href="proker.html">Program Kerja</a><a href="kabinet.html">Profil Kabinet</a><a href="contact.html">Contact</a></div>
+      </div>
+      <div class="footer-bottom"><p>© 2025 HMSI UNIPEM. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.event-tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.event-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + tab).classList.add('active');
+    }
+
+    // Countdown to June 15
+    function updateCountdown() {
+      const target = new Date('2025-06-15T08:00:00');
+      const now = new Date();
+      const diff = target - now;
+      if (diff <= 0) { document.querySelector('.countdown-banner').style.display='none'; return; }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('days').textContent = String(d).padStart(2,'0');
+      document.getElementById('hours').textContent = String(h).padStart(2,'0');
+      document.getElementById('mins').textContent = String(m).padStart(2,'0');
+      document.getElementById('secs').textContent = String(s).padStart(2,'0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>

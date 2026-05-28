@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HMSI UNIPEM - Beranda</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="img/hmsi.png">
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+
+  <div class="brand-icon">
+    <img src="img/hmsi.png" alt="Logo HMSI">
+  </div>
+
+  <span class="brand-text">
+    <strong>HMSI</strong><br>
+    UNIPEM
+  </span>
+
+</div>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="nav-link active">Beranda</a>
+      <a href="tentang.html" class="nav-link">Tentang HMSI</a>
+      <a href="gallery.html" class="nav-link">Gallery</a>
+      <a href="event.html" class="nav-link">Event Info</a>
+      <div class="nav-dropdown">
+        <a href="#" class="nav-link dropdown-toggle">Divisi Kami <span>▾</span></a>
+        <div class="dropdown-menu">
+          <a href="divisi.html#lisdm">LisDM</a>
+          <a href="divisi.html#kominfo">Kominfo</a>
+          <a href="divisi.html#kesekretariatan">Kesekretariatan</a>
+          <a href="divisi.html#humas">Humas</a>
+          <a href="divisi.html#sekbend">Sekbend</a>
+        </div>
+      </div>
+      <a href="proker.html" class="nav-link">Program Kerja</a>
+      <a href="kabinet.html" class="nav-link">Profil Kabinet</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <!-- HERO -->
+<section class="hero">
+
+  <!-- SLIDESHOW -->
+  <div class="hero-slider">
+    <div class="slide active"></div>
+    <div class="slide"></div>
+    <div class="slide"></div>
+    <div class="slide"></div>
+  </div>
+
+  <!-- EFFECT -->
+  <div class="hero-bg">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="hero-content">
+    <div class="hero-badge">
+      Himpunan Mahasiswa Sistem Informasi
+    </div>
+
+    <h1 class="hero-title">
+      Bersama <span class="accent">HMSI</span><br>
+      Menuju Masa Depan
+    </h1>
+
+    <p class="hero-sub">
+      Organisasi kemahasiswaan yang bergerak di bidang Sistem Informasi,
+      mendorong inovasi dan kolaborasi dalam ekosistem teknologi kampus.
+    </p>
+
+    <div class="hero-cta">
+      <a href="tentang.html" class="btn-primary">
+        Tentang Kami
+      </a>
+
+      <a href="event.html" class="btn-outline">
+        Lihat Event
+      </a>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">5+</span>
+      <span class="stat-label">Divisi Aktif</span>
+    </div>
+
+    <div class="stat-divider"></div>
+
+    <div class="stat-item">
+      <span class="stat-num">120+</span>
+      <span class="stat-label">Anggota</span>
+    </div>
+
+    <div class="stat-divider"></div>
+
+    <div class="stat-item">
+      <span class="stat-num">20+</span>
+      <span class="stat-label">Program Kerja</span>
+    </div>
+  </div>
+
+</section>
+
+<style>
+
+/* ===== HERO ===== */
+
+.hero{
+  min-height:100vh;
+  position:relative;
+  overflow:hidden;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+
+  padding:120px 80px;
+  color:white;
+}
+
+/* ===== SLIDER ===== */
+
+.hero-slider{
+  position:absolute;
+  inset:0;
+  z-index:-3;
+}
+
+.slide{
+  position:absolute;
+  inset:0;
+
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+
+  opacity:0;
+  transition:opacity 1.5s ease-in-out;
+}
+
+/* overlay gelap */
+.slide::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(3,6,40,0.70);
+}
+
+.slide.active{
+  opacity:1;
+}
+
+/* gambar */
+.slide:nth-child(1){
+  background-image:url("img/hmsi.jpg");
+}
+
+.slide:nth-child(2){
+  background-image:url("img/hmsi2.jpg");
+}
+
+.slide:nth-child(3){
+  background-image:url("img/hmsi3.jpg");
+}
+
+.slide:nth-child(4){
+  background-image:url("img/hmsi4.jpg");
+}
+
+/* ===== EFFECT ===== */
+
+.hero-bg{
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  overflow:hidden;
+}
+
+.orb{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(90px);
+  opacity:0.25;
+}
+
+.orb1{
+  width:450px;
+  height:450px;
+  background:#5b8cff;
+  top:-120px;
+  left:-100px;
+}
+
+.orb2{
+  width:350px;
+  height:350px;
+  background:#8b5cf6;
+  bottom:-100px;
+  right:-80px;
+}
+
+.grid-overlay{
+  position:absolute;
+  inset:0;
+
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+
+  background-size:60px 60px;
+}
+
+/* ===== CONTENT ===== */
+
+.hero-content{
+  max-width:700px;
+}
+
+.hero-badge{
+  display:inline-block;
+  padding:10px 18px;
+  border-radius:999px;
+
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.15);
+
+  margin-bottom:25px;
+}
+
+.hero-title{
+  font-size:4rem;
+  line-height:1.1;
+  margin-bottom:20px;
+}
+
+.accent{
+  color:#5b8cff;
+}
+
+.hero-sub{
+  font-size:1.1rem;
+  line-height:1.8;
+  opacity:0.9;
+
+  margin-bottom:35px;
+}
+
+/* ===== BUTTON ===== */
+
+.hero-cta{
+  display:flex;
+  gap:15px;
+}
+
+.btn-primary,
+.btn-outline{
+  padding:14px 28px;
+  border-radius:12px;
+  text-decoration:none;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.btn-primary{
+  background:#5b8cff;
+  color:white;
+}
+
+.btn-primary:hover{
+  transform:translateY(-3px);
+}
+
+.btn-outline{
+  border:1px solid rgba(255,255,255,0.2);
+  color:white;
+}
+
+.btn-outline:hover{
+  background:rgba(255,255,255,0.08);
+}
+
+/* ===== STATS ===== */
+
+.hero-stats{
+  margin-top:70px;
+
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+
+.stat-item{
+  display:flex;
+  flex-direction:column;
+}
+
+.stat-num{
+  font-size:2rem;
+  font-weight:bold;
+}
+
+.stat-label{
+  opacity:0.8;
+}
+
+.stat-divider{
+  width:1px;
+  height:50px;
+  background:rgba(255,255,255,0.2);
+}
+
+</style>
+
+<script>
+
+/* ===== HERO SLIDER ===== */
+
+const slides = document.querySelectorAll(".slide");
+
+let currentSlide = 0;
+
+setInterval(() => {
+
+  slides[currentSlide].classList.remove("active");
+
+  currentSlide = (currentSlide + 1) % slides.length;
+
+  slides[currentSlide].classList.add("active");
+
+}, 4000);
+
+</script>
+
+  <!-- ABOUT SECTION -->
+  <section class="section about-section">
+    <div class="container">
+      <div class="section-tag">Tentang Kami</div>
+      <div class="about-grid">
+        <div class="about-text">
+          <h2 class="section-title">Membangun Generasi <span class="accent">Teknologi</span> Terbaik</h2>
+          <p>HMSI UNIPEM adalah wadah bagi mahasiswa Sistem Informasi untuk berkembang, berkolaborasi, dan berinovasi. Kami hadir sebagai jembatan antara dunia akademik dan industri teknologi.</p>
+          <a href="tentang.html" class="btn-primary" style="margin-top:1.5rem;display:inline-block;">Selengkapnya</a>
+        </div>
+        <div class="about-cards">
+          <div class="mini-card">
+            <div class="mini-icon">🎯</div>
+            <h4>Visi</h4>
+            <p>Menjadi himpunan mahasiswa yang unggul, inovatif, dan berdaya saing di bidang teknologi informasi.</p>
+          </div>
+          <div class="mini-card">
+            <div class="mini-icon">🚀</div>
+            <h4>Misi</h4>
+            <p>Mengembangkan potensi akademik dan non-akademik mahasiswa Sistem Informasi secara holistik.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIVISI SECTION -->
+  <section class="section divisi-section">
+    <div class="container">
+      <div class="section-tag">Struktur Organisasi</div>
+      <h2 class="section-title center">Divisi <span class="accent">Kami</span></h2>
+      <p class="section-sub">Lima divisi yang saling berkolaborasi untuk mencapai tujuan bersama</p>
+      <div class="divisi-grid">
+        <a href="divisi.html#lisdm" class="divisi-card">
+          <div class="divisi-icon">👥</div>
+          <h3>LisDM</h3>
+          <p>Litbang & Sumber Daya Manusia</p>
+        </a>
+        <a href="divisi.html#kominfo" class="divisi-card">
+          <div class="divisi-icon">📡</div>
+          <h3>Kominfo</h3>
+          <p>Komunikasi & Informasi</p>
+        </a>
+        <a href="divisi.html#kesekretariatan" class="divisi-card">
+          <div class="divisi-icon">📋</div>
+          <h3>Kesekretariatan</h3>
+          <p>Administrasi & Dokumentasi</p>
+        </a>
+        <a href="divisi.html#humas" class="divisi-card">
+          <div class="divisi-icon">🤝</div>
+          <h3>Humas</h3>
+          <p>Hubungan Masyarakat</p>
+        </a>
+        <a href="divisi.html#sekbend" class="divisi-card">
+          <div class="divisi-icon">💼</div>
+          <h3>Sekbend</h3>
+          <p>Sekretaris & Bendahara</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENT SECTION -->
+  <section class="section event-section">
+    <div class="container">
+      <div class="section-tag">Kegiatan Terbaru</div>
+      <h2 class="section-title center">Event <span class="accent">Mendatang</span></h2>
+      <div class="event-grid">
+        <div class="event-card featured">
+          <div class="event-date-badge"><span>15</span>Jun</div>
+          <div class="event-info">
+            <span class="event-tag">Workshop</span>
+            <h3>Workshop UI/UX Design 2025</h3>
+            <p>Pelajari dasar-dasar desain antarmuka bersama para profesional di bidangnya.</p>
+            <a href="event.html" class="btn-sm">Selengkapnya →</a>
+          </div>
+        </div>
+        <div class="event-card">
+          <div class="event-date-badge"><span>22</span>Jun</div>
+          <div class="event-info">
+            <span class="event-tag">Seminar</span>
+            <h3>Seminar Nasional Teknologi</h3>
+            <p>Diskusi mendalam tentang tren teknologi masa depan.</p>
+            <a href="event.html" class="btn-sm">Selengkapnya →</a>
+          </div>
+        </div>
+        <div class="event-card">
+          <div class="event-date-badge"><span>05</span>Jul</div>
+          <div class="event-info">
+            <span class="event-tag">Kompetisi</span>
+            <h3>Hackathon HMSI 2025</h3>
+            <p>Kompetisi pemrograman 24 jam untuk para developer muda.</p>
+            <a href="event.html" class="btn-sm">Selengkapnya →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-icon">⬡</div>
+          <span><strong>HMSI</strong> UNIPEM</span>
+          <p>Himpunan Mahasiswa Sistem Informasi Universitas Pembangunan</p>
+        </div>
+        <div class="footer-links">
+          <h4>Navigasi</h4>
+          <a href="index.html">Beranda</a>
+          <a href="tentang.html">Tentang HMSI</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="event.html">Event Info</a>
+        </div>
+        <div class="footer-links">
+          <h4>Divisi</h4>
+          <a href="divisi.html#lisdm">LisDM</a>
+          <a href="divisi.html#kominfo">Kominfo</a>
+          <a href="divisi.html#humas">Humas</a>
+          <a href="divisi.html#sekbend">Sekbend</a>
+        </div>
+        <div class="footer-links">
+          <h4>Lainnya</h4>
+          <a href="proker.html">Program Kerja</a>
+          <a href="kabinet.html">Profil Kabinet</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 HMSI UNIPEM. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+const hero = document.getElementById("hero");
+
+const images = [
+  "img/ldko.jpg",
+  "img/hmsi.png",
+  "img/hmsi3.jpg",
+  "img/hmsi4.jpg"
+];
+
+let index = 0;
+
+function changeBackground() {
+  hero.style.background = `
+    linear-gradient(
+      rgba(3, 6, 40, 0.75),
+      rgba(3, 6, 40, 0.85)
+    ),
+    url('${images[index]}')
+  `;
+
+  hero.style.backgroundSize = "cover";
+  hero.style.backgroundPosition = "center";
+  hero.style.backgroundRepeat = "no-repeat";
+
+  index = (index + 1) % images.length;
+}
+
+changeBackground();
+
+setInterval(changeBackground, 3000);
+</script>
+</body>
+</html>

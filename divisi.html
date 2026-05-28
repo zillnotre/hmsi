@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Divisi Kami - HMSI UNIPEM</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.divisi-nav-sticky {
+  position: sticky;
+  top: var(--nav-h);
+  z-index: 100;
+  background: rgba(2,1,20,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+}
+.divisi-nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+}
+.divisi-nav-btn {
+  padding: 1rem 1.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: var(--ff-body);
+  color: var(--text-secondary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  position: relative;
+  transition: color 0.2s;
+}
+.divisi-nav-btn::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.2s;
+}
+.divisi-nav-btn:hover { color: var(--text-primary); }
+.divisi-nav-btn.active { color: var(--accent); }
+.divisi-nav-btn.active::after { transform: scaleX(1); }
+
+.divisi-block {
+  padding: 5rem 0;
+  border-bottom: 1px solid var(--border);
+  scroll-margin-top: calc(var(--nav-h) + 60px);
+}
+.divisi-block:nth-child(odd) { background: rgba(6,3,94,0.35); }
+.divisi-block:nth-child(even) { background: var(--bg-dark); }
+
+.divisi-header-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2rem;
+  align-items: flex-start;
+  margin-bottom: 3rem;
+}
+.divisi-icon-big {
+  width: 90px; height: 90px;
+  border-radius: var(--radius-lg);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem;
+  flex-shrink: 0;
+}
+.divisi-title-group h2 {
+  font-family: var(--ff-head);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 800;
+  margin-bottom: 0.4rem;
+}
+.divisi-title-group .full-name {
+  font-size: 1rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+}
+.divisi-title-group p {
+  color: var(--text-secondary);
+  line-height: 1.75;
+  max-width: 600px;
+  font-size: 0.95rem;
+}
+
+.tugas-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.8rem;
+  margin: 2rem 0;
+}
+.tugas-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.9rem 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+}
+.tugas-item:hover { border-color: var(--border-accent); background: var(--bg-card-hover); }
+.tugas-dot { color: var(--accent); font-size: 0.6rem; margin-top: 0.3rem; flex-shrink: 0; }
+
+.member-section-title {
+  font-family: var(--ff-head);
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.member-section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+@media (max-width: 768px) {
+  .divisi-header-row { grid-template-columns: 1fr; }
+  .tugas-list { grid-template-columns: 1fr; }
+  .team-grid-3, .team-grid-4 { grid-template-columns: repeat(2,1fr); }
+}
+</style>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <div class="brand-icon">⬡</div>
+      <span class="brand-text"><strong>HMSI</strong> UNIPEM</span>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="nav-link">Beranda</a>
+      <a href="tentang.html" class="nav-link">Tentang HMSI</a>
+      <a href="gallery.html" class="nav-link">Gallery</a>
+      <a href="event.html" class="nav-link">Event Info</a>
+      <div class="nav-dropdown">
+        <a href="#" class="nav-link dropdown-toggle active">Divisi Kami <span>▾</span></a>
+        <div class="dropdown-menu">
+          <a href="#lisdm">LisDM</a>
+          <a href="#kominfo">Kominfo</a>
+          <a href="#kesekretariatan">Kesekretariatan</a>
+          <a href="#humas">Humas</a>
+          <a href="#sekbend">Sekbend</a>
+        </div>
+      </div>
+      <a href="proker.html" class="nav-link">Program Kerja</a>
+      <a href="kabinet.html" class="nav-link">Profil Kabinet</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></button>
+  </nav>
+
+  <div class="page-header">
+    <div class="page-header-content">
+      <div class="breadcrumb"><a href="index.html">Beranda</a> <span>/</span> Divisi Kami</div>
+      <div class="section-tag">Struktur Organisasi</div>
+      <h1>Divisi <span class="accent">Kami</span></h1>
+      <p>Lima divisi yang bekerja sinergis membangun HMSI yang unggul dan berprestasi.</p>
+    </div>
+  </div>
+
+  <!-- STICKY NAV -->
+  <div class="divisi-nav-sticky">
+    <div class="divisi-nav-inner">
+      <button class="divisi-nav-btn active" onclick="scrollTo('lisdm',this)">👥 LisDM</button>
+      <button class="divisi-nav-btn" onclick="scrollTo('kominfo',this)">📡 Kominfo</button>
+      <button class="divisi-nav-btn" onclick="scrollTo('kesekretariatan',this)">📋 Kesekretariatan</button>
+      <button class="divisi-nav-btn" onclick="scrollTo('humas',this)">🤝 Humas</button>
+      <button class="divisi-nav-btn" onclick="scrollTo('sekbend',this)">💼 Sekbend</button>
+    </div>
+  </div>
+
+  <!-- ===== LISDM ===== -->
+  <div class="divisi-block" id="lisdm">
+    <div class="container">
+      <div class="divisi-header-row fade-up">
+        <div class="divisi-icon-big" style="background:linear-gradient(135deg,rgba(91,140,255,0.2),rgba(91,140,255,0.05));border:1px solid rgba(91,140,255,0.3);">👥</div>
+        <div class="divisi-title-group">
+          <h2>LisDM</h2>
+          <div class="full-name">Litbang & Sumber Daya Manusia</div>
+          <p>Divisi yang bertanggung jawab dalam pengembangan anggota melalui penelitian, pelatihan, dan peningkatan kualitas sumber daya manusia di lingkungan HMSI UNIPEM.</p>
+        </div>
+      </div>
+
+      <div class="tugas-list fade-up">
+        <div class="tugas-item"><span class="tugas-dot">●</span>Merancang dan melaksanakan program pengembangan SDM anggota HMSI</div>
+        <div class="tugas-item"><span class="tugas-dot">●</span>Menyelenggarakan kegiatan pelatihan, workshop, dan seminar internal</div>
+        <div class="tugas-item"><span class="tugas-dot">●</span>Melakukan penelitian dan kajian terkait isu-isu kemahasiswaan</div>
+        <div class="tugas-item"><span class="tugas-dot">●</span>Mengelola data dan informasi keanggotaan HMSI secara sistematis</div>
+        <div class="tugas-item"><span class="tugas-dot">●</span>Memfasilitasi rekrutmen anggota baru HMSI setiap periode</div>
+        <div class="tugas-item"><span class="tugas-dot">●</span>Mengembangkan program mentoring dan pembinaan anggota</div>
+      </div>
+
+      <div class="member-section-title fade-up">Anggota Divisi LisDM</div>
+      <div class="team-grid-4 fade-up">
+        <div class="team-card">
+          <div class="team-photo">
+  <img src="img/naufal.jpg">
+</div>
+          <div class="team-info">
+            <div class="team-name">Muhammad Naufal Nazil</div>
+            <div class="team-role">Ketua Divisi LisDM</div>
+            <div class="team-nim">NIM: 2025804048</div>
+          </div>
+        </div>
+        <div class="team-card">
+         <div class="team-photo">
+  <img src="img/ipat.jpeg">
+</div>
+          <div class="team-info">
+            <div class="team-name">Siti Fatimah</div>
+            <div class="team-role">Anggota</div>
+            <div class="team-nim">NIM: </div>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-photo">
+  <img src="img/yasril.jpeg">
+</div>
+          <div class="team-info">
+            <div class="team-name">Yasril Pajri</div>
+            <div class="team-role">Anggota</div>
+            <div class="team-nim">NIM: 2022110025</div>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-photo">
+  <img src="img/sulthan.jpeg">
+</div>
+          <div class="team-info">
+            <div class="team-name">Sulthan Rafi</div>
+            <div class="team-role">Anggota</div>
+            <div class="team-nim">NIM: 2023110008</div>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-photo">
+  <img src="img/dinda.jpeg">
+</div>
+          <div class="team-info">
+            <div class="team-name">Dinda Putri</div>
+            <div class="team-role">Anggota</div>
+            <div class="team-nim">NIM: 2023110008</div>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-photo">
+  <img src="img/suci.jpg">
+</div>
+          <div class="team-info">
+            <div class="team-name">Suci Haryanti</div>
+            <div class="team-role">Anggota</div>
+            <div class="team-nim">NIM: 2023110008</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== KOMINFO ===== -->
+  <div class="divisi-block" id="kominfo">
+    <div class="container">
+      <div class="divisi-header-row fade-up">
+        <div class="divisi-icon-big" style="background:linear-gradient(135deg,rgba(167,139,250,0.2),rgba(167,139,250,0.05));border:1px solid rgba(167,139,250,0.3);">📡</div>
+        <div class="divisi-title-group">
+          <h2>Kominfo</h2>
+          <div class="full-name" style="color:var(--accent2);">Komunikasi & Informasi</div>
+          <p>Divisi yang bertugas mengelola arus informasi, media sosial, dan komunikasi organisasi HMSI kepada seluruh anggota dan masyarakat luas secara profesional dan kreatif.</p>
+        </div>
+      </div>
+
+      <div class="tugas-list fade-up">
+        <div class="tugas-item"><span class="tugas-dot" style="color:var(--accent2);">●</span>Mengelola seluruh platform media sosial dan website resmi HMSI</div>
+        <div class="tugas-item"><span class="tugas-dot" style="color:var(--accent2);">●</span>Membuat konten kreatif dan informatif untuk publikasi organisasi</div>
+        <div class="tugas-item"><span class="tugas-dot" style="color:var(--accent2);">●</span>Merancang materi desain grafis, poster, dan banner kegiatan</div>
+        <div class="tugas-item"><span class="tugas-dot" style="color:var(--accent2);">●</span>Mendokumentasikan seluruh kegiatan dan acara HMSI</div>
+        <div class="tugas-item"><span class="tugas-dot" style="color:var(--accent2);">●</span>Menyebarkan informasi internal maupun eksternal organisasi</div>
+        <div class="tugas-item"><span class="tugas-dot" style="color:var(--accent2);">●</span>Mengelola branding dan identitas visual HMSI secara konsisten</div>
+      </div>
+
+      <div class="member-section-title fade-up">Anggota Divisi Kominfo</div>
+      <div class="team-grid-4 fade-up">
+        <div class="team-card">
+          <div class="team-photo">
+  <img src="img/asep.jpeg">
+</div>
+          <div class="team-info">
+            <div class="team-name">Septian Riziq</div>
+            <div class="team-role">Kepala Divisi Kominfo</div>
+            <div class="team-nim">NIM: 2022110033</div>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-photo">
+  <img src="img/juwita.png">
+</div>
+          <div class="team-info">
+            <div class="team-name">Juwita</div>
+            <div class="team-role">Anggota</div>
+            <div class="team-nim">NIM: 2022110041</div>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-photo">
+  <img src="img/ferdin.jpg">
+</div>
+          <div class="team-info">
+            <div class="team-name">Ferdin Aprianus</div>
+            <div class="team-role">Anggota</div>
+            <div class="team-nim">NIM: 2022110055</div>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-photo">
+  <img src="img/wandika.jpeg">
+</div>
+          <div class="team-info">
+            <div class="team-name">Wandika Steven</div>
+            <div class="team-role">Anggota</div>
+            <div class="team-nim">NIM: 2023110016</div>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-photo">
+  <img src="img/sasa.jpg">
+</div>
+          <div class="team-info">
+            <div class="team-name">Sasa</div>
+            <div class="team-role">Anggota</div>
+            <div class="team-nim">NIM: 2023110016</div>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-photo">
+  <img src="img/faizal.jpg">
+</div>
+          <div class="team-info">
+            <div class="team-name">Ahmad Faizal</div>
+            <div class="team-role">Anggota</div>
+            <div class="team-nim">NIM: 2023110016</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== KESEKRETARIATAN ===== -->
+  <div class="divisi-block" id="kesekretariatan">
+    <div class="container">
+      <div class="divisi-header-row fade-up">
+        <div class="divisi-icon-big" style="background:linear-gradient(135deg,rgba(52,211,153,0.2),rgba(52,211,153,0.05));border:1px solid rgba(52,211,153,0.3);">📋</div>
+        <div class="divisi-title-group">
+          <h2>Kesekretariatan</h2>
+          <div class="full-name" style="color:#34d399;">Administrasi & Dokumentasi</div>
+          <p>Divisi yang bertanggung jawab atas pengelolaan administrasi, surat-menyurat, arsip, dan dokumentasi resmi organisasi HMSI UNIPEM secara tertib dan sistematis.</p>
+        </div>
+      </div>
+
+      <div class="tugas-list fade-up">
+        <div class="tugas-item"><span class="tugas-dot" style="color:#34d399;">●</span>Mengelola seluruh surat masuk dan surat keluar organisasi</div>
+        <div class="tugas-item"><span class="tugas-dot" style="color:#34d399;">●</span>Membuat dan mendistribusikan notulen rapat pengurus</div>
+        <div class="tugas-item"><span class="tugas-dot" style="color:#34d399;">●</span>Mengarsipkan dokumen dan administrasi kegiatan organisasi</div>
+        <div class="tugas-item"><span class="tugas-dot" style="color:#34d399;">●</span>Mempersiapkan kelengkapan administrasi setiap kegiatan</div>
+        <div class="tugas-item"><span class="tugas-dot" style="color:#34d399;">●</span>Menjaga ketertiban dan kerapian sistem pengarsipan digital</div>
+        <div class="tugas-item"><span class="tugas-dot" style="color:#34d399;">●</span>Menyusun laporan pertanggungjawaban kegiatan</div>
+      </div>
+
+      <div class="member-section-title fade-up">Anggota Divisi Kesekretariatan</div>
+      <div class="team-grid-4 fade-up">
+       
+        <div class="team-card">
+          <div class="team-photo">
+  <img src="img/serlyn.jpeg">
+</div>
+          <div class="team-info">
+            <div class="team-name">Serlyn</div>
+            <div class="team-role">Kadiv Kesekretariatan</div>
+            <div class="team-nim">NIM: 2022110074</div>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-photo">
+  <img src="img/bunga.jpeg">
+</div>
+          <div class="team-info">
+            <div class="team-name">Bunga</div>
+            <div class="team-role">Anggota</div>
+            <div class="team-nim">NIM: 2023110027</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HUMAS ===== -->
+  <div class="divisi-block" id="humas">
+    <div class="container">
+      <div class="divisi-header-row fade-up">
+        <div class="divisi-icon-big" style="background:linear-gradient(135deg,rgba(251,191,36,0.2),rgba(251,191,36,0.05));border:1px solid rgba(251,191,36,0.3);">🤝</div>
+        <div class="divisi-title-group">
+          <h2>Humas</h2>
+          <div class="full-name" style="color:#fbbf24;">Hubungan Masyarakat</div>
+          <p>Divisi yang berfokus membangun dan memelihara hubungan baik antara HMSI dengan berbagai pihak eksternal termasuk instansi, komunitas, dan mitra strategis.</p>
+        </div>
+      </div>
+
+      <div class="tugas-list fade-up">
+        <div class="tugas-item"><span class="tugas-dot" style="color:#fbbf24;">●</span>Menjalin dan memelihara hubungan kemitraan dengan pihak eksternal</div>
+        <div class="tugas-item"><span class="tugas-dot" style="color:#fbbf24;">●</span>Mengurus perizinan dan koordinasi kegiatan dengan pihak kampus</div>
+        <div class="tugas-item"><span class="tugas-dot" style="color:#fbbf24;">●</span>Menjadi penghubung resmi antara HMSI dan stakeholder</div>
+        <div class="tugas-item"><span class="tugas-dot" style="color:#fbbf24;">●</span>Mencari dan mengelola sponsor untuk kegiatan HMSI</div>
+        <div class="tugas-item"><span class="tugas-dot" style="color:#fbbf24;">●</span>Membangun jaringan dengan alumni dan komunitas teknologi</div>
+        <div class="tugas-item"><span class="tugas-dot" style="color:#fbbf24;">●</span>Mengelola protokoler dan ceremonial kegiatan resmi organisasi</div>
+      </div>
+
+      <div class="member-section-title fade-up">Anggota Divisi Humas</div>
+      <div class="team-grid-4 fade-up">
+        <div class="team-card">
+          <div class="team-photo">
+  <img src="img/pram.JPG">
+</div>
+          <div class="team-info">
+            <div class="team-name">Pramana Putra</div>
+            <div class="team-role">Kepala Divisi Humas</div>
+            <div class="team-nim">NIM: 2022110088</div>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-photo">
+  <img src="img/aji.JPG">
+</div>
+          <div class="team-info">
+            <div class="team-name">Alziary Mahendra</div>
+            <div class="team-role">Anggota</div>
+            <div class="team-nim">NIM: 2022110096</div>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-photo">
+  <img src="img/farrel.jpeg">
+</div>
+          <div class="team-info">
+            <div class="team-name">Farrel</div>
+            <div class="team-role">Anggota</div>
+            <div class="team-nim">NIM: 2023110042</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SEKBEND ===== -->
+  <div class="divisi-block" id="sekbend">
+    <div class="container">
+      <div class="divisi-header-row fade-up">
+        <div class="divisi-icon-big" style="background:linear-gradient(135deg,rgba(249,115,22,0.2),rgba(249,115,22,0.05));border:1px solid rgba(249,115,22,0.3);">💼</div>
+        <div class="divisi-title-group">
+          <h2>Sekbend</h2>
+          <div class="full-name" style="color:#f97316;">Sekretaris & Bendahara</div>
+          <p>Divisi yang mengelola keuangan dan administrasi keuangan organisasi secara transparan, akuntabel, dan bertanggung jawab demi kelancaran seluruh kegiatan HMSI.</p>
+        </div>
+      </div>
+
+      <div class="tugas-list fade-up">
+        <div class="tugas-item"><span class="tugas-dot" style="color:#f97316;">●</span>Mengelola anggaran dan kas keuangan organisasi HMSI</div>
+        <div class="tugas-item"><span class="tugas-dot" style="color:#f97316;">●</span>Membuat laporan keuangan berkala yang transparan dan akurat</div>
+        <div class="tugas-item"><span class="tugas-dot" style="color:#f97316;">●</span>Mengatur pemasukan dan pengeluaran dana setiap kegiatan</div>
+        <div class="tugas-item"><span class="tugas-dot" style="color:#f97316;">●</span>Menyusun Rancangan Anggaran Belanja (RAB) setiap program kerja</div>
+        <div class="tugas-item"><span class="tugas-dot" style="color:#f97316;">●</span>Mengarsipkan seluruh bukti transaksi keuangan organisasi</div>
+        <div class="tugas-item"><span class="tugas-dot" style="color:#f97316;">●</span>Menyusun laporan pertanggungjawaban keuangan akhir periode</div>
+      </div>
+
+      <div class="member-section-title fade-up">Anggota Divisi Sekbend</div>
+      <div class="team-grid-4 fade-up">
+        <div class="team-card">
+          <div class="team-photo">
+  <img src="img/chantika.jpeg">
+</div>
+          <div class="team-info">
+            <div class="team-name">Chantika</div>
+            <div class="team-role">Kadiv Bendahara</div>
+            <div class="team-nim">NIM: 2022110103</div>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-photo">
+  <img src="img/novita.jpeg">
+</div>
+          <div class="team-info">
+            <div class="team-name">Novita</div>
+            <div class="team-role">Anggota Bendahara</div>
+            <div class="team-nim">NIM: 2022110111</div>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-photo">
+  <img src="img/alya.jpeg">
+</div>
+          <div class="team-info">
+            <div class="team-name">Alya Meiriska</div>
+            <div class="team-role">Kadiv Sekretaris</div>
+            <div class="team-nim">NIM: 2022110111</div>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-photo">
+  <img src="img/kayla.jpeg">
+</div>
+          <div class="team-info">
+            <div class="team-name">Kayla</div>
+            <div class="team-role">Anggota Sekretaris</div>
+            <div class="team-nim">NIM: 2022110111</div>
+          </div>
+        </div>
+      
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="brand-icon">⬡</div><span><strong>HMSI</strong> UNIPEM</span><p>Himpunan Mahasiswa Sistem Informasi Universitas Pembangunan</p></div>
+        <div class="footer-links"><h4>Navigasi</h4><a href="index.html">Beranda</a><a href="tentang.html">Tentang HMSI</a><a href="gallery.html">Gallery</a><a href="event.html">Event Info</a></div>
+        <div class="footer-links"><h4>Divisi</h4><a href="#lisdm">LisDM</a><a href="#kominfo">Kominfo</a><a href="#humas">Humas</a><a href="#sekbend">Sekbend</a></div>
+        <div class="footer-links"><h4>Lainnya</h4><a href="proker.html">Program Kerja</a><a href="kabinet.html">Profil Kabinet</a><a href="contact.html">Contact</a></div>
+      </div>
+      <div class="footer-bottom"><p>© 2025 HMSI UNIPEM. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    function scrollTo(id, btn) {
+      document.querySelectorAll('.divisi-nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    // update active nav on scroll
+    const sections = ['lisdm','kominfo','kesekretariatan','humas','sekbend'];
+    window.addEventListener('scroll', () => {
+      let current = sections[0];
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && window.scrollY >= el.offsetTop - 150) current = id;
+      });
+      document.querySelectorAll('.divisi-nav-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', sections[i] === current);
+      });
+    });
+  </script>
+</body>
+</html>

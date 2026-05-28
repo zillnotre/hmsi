@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery - HMSI UNIPEM</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.filter-bar {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+.filter-btn {
+  padding: 0.45rem 1.2rem;
+  border-radius: 50px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-family: var(--ff-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.filter-btn:hover, .filter-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.gallery-masonry {
+  columns: 3;
+  column-gap: 1.2rem;
+}
+.gallery-masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1.2rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.gallery-masonry-item:hover { border-color: var(--border-accent); transform: scale(1.01); }
+.gallery-placeholder {
+  width: 100%;
+  background: linear-gradient(135deg, rgba(91,140,255,0.15), rgba(167,139,250,0.1));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.gallery-placeholder .emoji { font-size: 3rem; }
+.gallery-placeholder .caption {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-align: center;
+  padding: 0 1rem 1rem;
+}
+.gal-h-sm { height: 180px; }
+.gal-h-md { height: 240px; }
+.gal-h-lg { height: 320px; }
+.gallery-overlay-hover {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6,3,94,0.9) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1rem;
+}
+.gallery-masonry-item:hover .gallery-overlay-hover { opacity: 1; }
+.gallery-overlay-hover span {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.gallery-overlay-hover small {
+  font-size: 0.72rem;
+  color: var(--accent);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* LIGHTBOX */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(2,1,20,0.95);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+}
+.lightbox.open { display: flex; }
+.lightbox-inner {
+  max-width: 700px;
+  width: 90%;
+  background: rgba(6,3,94,0.6);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  text-align: center;
+  position: relative;
+}
+.lightbox-close {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  background: none; border: none;
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  cursor: pointer;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.lightbox-close:hover { background: rgba(255,255,255,0.1); }
+.lightbox-img {
+  width: 100%; height: 300px;
+  background: linear-gradient(135deg, rgba(91,140,255,0.2), rgba(167,139,250,0.2));
+  border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 5rem;
+  margin-bottom: 1.2rem;
+}
+.lightbox-title { font-family: var(--ff-head); font-size: 1.2rem; font-weight: 700; margin-bottom: 0.4rem; }
+.lightbox-desc { font-size: 0.88rem; color: var(--text-secondary); }
+
+@media (max-width: 768px) { .gallery-masonry { columns: 2; } }
+@media (max-width: 480px) { .gallery-masonry { columns: 1; } }
+</style>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <div class="brand-icon">⬡</div>
+      <span class="brand-text"><strong>HMSI</strong> UNIPEM</span>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="nav-link">Beranda</a>
+      <a href="tentang.html" class="nav-link">Tentang HMSI</a>
+      <a href="gallery.html" class="nav-link active">Gallery</a>
+      <a href="event.html" class="nav-link">Event Info</a>
+      <div class="nav-dropdown">
+        <a href="#" class="nav-link dropdown-toggle">Divisi Kami <span>▾</span></a>
+        <div class="dropdown-menu">
+          <a href="divisi.html#lisdm">LisDM</a>
+          <a href="divisi.html#kominfo">Kominfo</a>
+          <a href="divisi.html#kesekretariatan">Kesekretariatan</a>
+          <a href="divisi.html#humas">Humas</a>
+          <a href="divisi.html#sekbend">Sekbend</a>
+        </div>
+      </div>
+      <a href="proker.html" class="nav-link">Program Kerja</a>
+      <a href="kabinet.html" class="nav-link">Profil Kabinet</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></button>
+  </nav>
+
+  <div class="page-header">
+    <div class="page-header-content">
+      <div class="breadcrumb"><a href="index.html">Beranda</a> <span>/</span> Gallery</div>
+      <div class="section-tag">Dokumentasi Kegiatan</div>
+      <h1>Gallery <span class="accent">HMSI</span></h1>
+      <p>Kumpulan dokumentasi berbagai kegiatan dan momen berharga HMSI UNIPEM.</p>
+    </div>
+  </div>
+
+  <!-- ===== GALLERY SECTION ===== -->
+<section class="section" style="background: var(--bg-dark);">
+  <div class="container">
+
+    <!-- FILTER -->
+    <div class="filter-bar fade-up">
+      <button class="filter-btn active" onclick="filterGallery('all', this)">Semua</button>
+      <button class="filter-btn" onclick="filterGallery('event', this)">Event</button>
+      <button class="filter-btn" onclick="filterGallery('workshop', this)">Workshop</button>
+      <button class="filter-btn" onclick="filterGallery('pelantikan', this)">Pelantikan</button>
+      <button class="filter-btn" onclick="filterGallery('kegiatan', this)">Kegiatan</button>
+      <button class="filter-btn" onclick="filterGallery('prestasi', this)">Prestasi</button>
+    </div>
+
+    <!-- TITLE -->
+   
+
+    <!-- GALLERY GRID -->
+    <div class="gallery-masonry fade-up" id="galleryGrid">
+
+      <!-- FOTO 1 -->
+      <div class="gallery-masonry-item"
+        data-cat="workshop"
+        onclick='openLightboxImg(
+          "img/workshop/WhatsApp_Image_2026-05-28_at_8_17_54_PM.jpeg",
+          "Penyerahan Sertifikat — Workshop SolveLab",
+          "Penyerahan sertifikat kepada pembicara Dr. Yoga Prihastomo, ST., M.KOM dalam workshop Transform Your Ideas into Innovative Systems yang diselenggarakan oleh SolveLab HMSI UNIPI."
+        )'>
+
+        <img
+          src="img/workshop/workshop1.jpeg"
+          alt="Penyerahan Sertifikat Workshop SolveLab"
+          style="width:100%;display:block;object-fit:cover;height:280px;"
+        >
+
+        <div class="gallery-overlay-hover">
+          <small>Workshop</small>
+          <span>Penyerahan Sertifikat</span>
+        </div>
+      </div>
+
+      <!-- FOTO 2 -->
+      <div class="gallery-masonry-item"
+        data-cat="workshop"
+        onclick='openLightboxImg(
+          "img/workshop/workshop2.jpeg",
+          "Foto Bersama Peserta & Pengurus",
+          "Foto bersama peserta workshop dan pengurus HMSI bersama pembicara."
+        )'>
+
+        <img
+          src="img/workshop/workshop2.jpeg"
+          alt="Foto Bersama Workshop"
+          style="width:100%;display:block;object-fit:cover;height:220px;"
+        >
+
+        <div class="gallery-overlay-hover">
+          <small>Workshop</small>
+          <span>Foto Bersama Peserta</span>
+        </div>
+      </div>
+
+      <!-- FOTO 3 -->
+      <div class="gallery-masonry-item"
+        data-cat="workshop"
+        onclick='openLightboxImg(
+          "img/workshop/WhatsApp_Image_2026-05-28_at_8_17_54_PM__2_.jpeg",
+          "Pengurus HMSI & Pembicara",
+          "Pengurus HMSI UNIPI berfoto bersama pembicara setelah workshop selesai."
+        )'>
+
+        <img
+          src="img/workshop/workshop3.jpeg"
+          alt="Pengurus HMSI"
+          style="width:100%;display:block;object-fit:cover;height:240px;"
+        >
+
+        <div class="gallery-overlay-hover">
+          <small>Workshop</small>
+          <span>Pengurus HMSI</span>
+        </div>
+      </div>
+
+      <!-- FOTO 4 -->
+      <div class="gallery-masonry-item"
+        data-cat="workshop"
+        onclick='openLightboxImg(
+          "img/workshop/WhatsApp_Image_2026-05-28_at_8_17_56_PM__2_.jpeg",
+          "Sertifikat Pembicara",
+          "Pemberian sertifikat penghargaan kepada pembicara workshop."
+        )'>
+
+        <img
+          src="img/workshop/workshop4.jpeg"
+          alt="Sertifikat Pembicara"
+          style="width:100%;display:block;object-fit:cover;height:280px;"
+        >
+
+        <div class="gallery-overlay-hover">
+          <small>Workshop</small>
+          <span>Sertifikat Pembicara</span>
+        </div>
+      </div>
+
+      <!-- FOTO 5 -->
+      <div class="gallery-masonry-item"
+        data-cat="workshop"
+        onclick='openLightboxImg(
+          "img/workshop/WhatsApp_Image_2026-05-28_at_8_17_55_PM.jpeg",
+          "Foto Bersama",
+          "Seluruh peserta dan pengurus HMSI berfoto bersama pembicara."
+        )'>
+
+        <img
+          src="img/workshop/workshop5.jpeg"
+          alt="Foto Bersama"
+          style="width:100%;display:block;object-fit:cover;height:200px;"
+        >
+
+        <div class="gallery-overlay-hover">
+          <small>Workshop</small>
+          <span>Foto Bersama</span>
+        </div>
+      </div>
+
+      <!-- FOTO 6 -->
+      <div class="gallery-masonry-item"
+        data-cat="workshop"
+        onclick='openLightboxImg(
+          "img/workshop/WhatsApp_Image_2026-05-28_at_8_17_55_PM__1_.jpeg",
+          "Semangat Pengurus HMSI",
+          "Pengurus HMSI menunjukkan semangat dan antusiasme dalam workshop."
+        )'>
+
+        <img
+          src="img/workshop/workshop6.jpeg"
+          alt="Semangat Pengurus HMSI"
+          style="width:100%;display:block;object-fit:cover;height:240px;"
+        >
+
+        <div class="gallery-overlay-hover">
+          <small>Workshop</small>
+          <span>Semangat Pengurus</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== LIGHTBOX ===== -->
+<div id="lightbox" class="lightbox">
+
+  <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+
+  <img id="lightboxImg" class="lightbox-content">
+
+  <div class="lightbox-caption">
+    <h3 id="lightboxTitle"></h3>
+    <p id="lightboxDesc"></p>
+  </div>
+
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+
+function openLightboxImg(imgSrc, title, desc) {
+
+  document.getElementById("lightbox").style.display = "flex";
+
+  document.getElementById("lightboxImg").src = imgSrc;
+
+  document.getElementById("lightboxTitle").innerText = title;
+
+  document.getElementById("lightboxDesc").innerText = desc;
+}
+
+function closeLightbox() {
+
+  document.getElementById("lightbox").style.display = "none";
+}
+
+window.onclick = function(event) {
+
+  const lightbox = document.getElementById("lightbox");
+
+  if (event.target === lightbox) {
+    closeLightbox();
+  }
+};
+
+function filterGallery(category, button) {
+
+  const items = document.querySelectorAll(".gallery-masonry-item");
+
+  items.forEach(item => {
+
+    if (
+      category === "all" ||
+      item.getAttribute("data-cat") === category
+    ) {
+      item.style.display = "block";
+    } else {
+      item.style.display = "none";
+    }
+  });
+
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  button.classList.add("active");
+}
+
+</script>
+  <style>
+  .lightbox-inner { max-width: 860px; }
+  .lightbox-img-real {
+    width: 100%;
+    max-height: 480px;
+    object-fit: contain;
+    border-radius: var(--radius);
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+  </style>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-icon">⬡</div>
+          <span><strong>HMSI</strong> UNIPEM</span>
+          <p>Himpunan Mahasiswa Sistem Informasi Universitas Pembangunan</p>
+        </div>
+        <div class="footer-links"><h4>Navigasi</h4><a href="index.html">Beranda</a><a href="tentang.html">Tentang HMSI</a><a href="gallery.html">Gallery</a><a href="event.html">Event Info</a></div>
+        <div class="footer-links"><h4>Divisi</h4><a href="divisi.html#lisdm">LisDM</a><a href="divisi.html#kominfo">Kominfo</a><a href="divisi.html#humas">Humas</a><a href="divisi.html#sekbend">Sekbend</a></div>
+        <div class="footer-links"><h4>Lainnya</h4><a href="proker.html">Program Kerja</a><a href="kabinet.html">Profil Kabinet</a><a href="contact.html">Contact</a></div>
+      </div>
+      <div class="footer-bottom"><p>© 2025 HMSI UNIPEM. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    function filterGallery(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.gallery-masonry-item').forEach(item => {
+        if (cat === 'all' || item.dataset.cat === cat) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+    function openLightbox(emoji, title, desc) {
+      const lb = document.getElementById('lbEmoji');
+      lb.innerHTML = emoji;
+      lb.className = 'lightbox-img';
+      document.getElementById('lbTitle').textContent = title;
+      document.getElementById('lbDesc').textContent = desc;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function openLightboxImg(src, title, desc) {
+      const lb = document.getElementById('lbEmoji');
+      lb.innerHTML = `<img src="${src}" alt="${title}" class="lightbox-img-real">`;
+      lb.className = '';
+      lb.style = 'margin-bottom:0';
+      document.getElementById('lbTitle').textContent = title;
+      document.getElementById('lbDesc').textContent = desc;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox(e) {
+      if (!e || e.target === document.getElementById('lightbox')) {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+  </script>
+</body>
+</html>
